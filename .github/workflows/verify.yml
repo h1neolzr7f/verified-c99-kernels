@@ -33,6 +33,7 @@ jobs:
                   continue
               txt = re.sub(r'/-.*?-/', '', p.read_text(), flags=re.S)
               txt = re.sub(r'--.*', '', txt)
+              txt = re.sub(r'"(?:\\.|[^"\\])*"', '""', txt)
               for kw in ("sorry", "admit", "native_decide", "unsafe"):
                   if re.search(rf'\b{kw}\b', txt):
                       bad.append((str(p), kw))
