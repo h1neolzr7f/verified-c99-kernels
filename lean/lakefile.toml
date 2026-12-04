@@ -1,0 +1,10 @@
+name = "VeriCKernels"
+version = "1.0.0"
+defaultTargets = ["VeriCKernels", "veric_emit"]
+
+[[lean_lib]]
+name = "VeriCKernels"
+
+[[lean_exe]]
+name = "veric_emit"
+root = "BenchMain"

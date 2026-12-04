@@ -1,0 +1,10 @@
+import VeriCKernels.VeriC
+import VeriCKernels.MagicDiv
+import VeriCKernels.PopcountSWAR
+import VeriCKernels.CRC32Slicing
+import VeriCKernels.FastFibMod
+import VeriCKernels.VarintCodec
+import VeriCKernels.WindingNumber
+import VeriCKernels.SelfIntersection
+import VeriCKernels.HammingDedup
+import VeriCKernels.BitRev64
