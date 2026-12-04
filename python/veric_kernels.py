@@ -31,8 +31,8 @@ def _load_lib() -> ctypes.CDLL:
     lib.ke_crc32_slice4.restype = ctypes.c_uint32
     lib.ke_count_self_intersections_f64.argtypes = [
         ctypes.POINTER(ctypes.c_double),
-        ctypes.POINTER(ctypes.c_double),
         ctypes.c_size_t,
+        ctypes.c_int,
     ]
     lib.ke_count_self_intersections_f64.restype = ctypes.c_int64
     lib.ke_simhash64_text.argtypes = [ctypes.c_char_p, ctypes.c_size_t]
@@ -55,12 +55,15 @@ def crc32(data: bytes) -> int:
     return int(_LIB.ke_crc32_slice4(data, len(data)))
 
 
-def count_polyline_self_intersections(xs: Sequence[float], ys: Sequence[float]) -> int:
+def count_polyline_self_intersections(xs: Sequence[float], ys: Sequence[float], closed: bool = False) -> int:
     n = len(xs)
     assert n == len(ys)
-    ax = (ctypes.c_double * n)(*xs)
-    ay = (ctypes.c_double * n)(*ys)
-    return int(_LIB.ke_count_self_intersections_f64(ax, ay, n))
+    flat: list[float] = []
+    for x, y in zip(xs, ys):
+        flat.append(float(x))
+        flat.append(float(y))
+    arr = (ctypes.c_double * (2 * n))(*flat)
+    return int(_LIB.ke_count_self_intersections_f64(arr, n, 1 if closed else 0))
 
 
 def simhash64_text(text: str) -> int:
