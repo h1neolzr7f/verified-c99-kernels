@@ -116,6 +116,14 @@ int main(void) {
             assert(ke_count_self_intersections_f64(pf, n, cl) == brute_self_intersections_f64(pf, n, cl));
         }
     }
+    /* Regression: tiny-scale (1e-90) bowtie must not underflow to 0 from d1*d2 product */
+    {
+        const double s = 1e-90;
+        double tiny_bowtie[8] = {0.0, 0.0, s, s, 0.0, s, s, 0.0};
+        assert(ke_count_self_intersections_f64(tiny_bowtie, 4, 1) == 1);
+        assert(ke_count_self_intersections_f64(tiny_bowtie, 4, 0) == 1);
+        assert(brute_self_intersections_f64(tiny_bowtie, 4, 1) == 1);
+    }
     for (int trial = 0; trial < 200; ++trial) {
         size_t n = 4 + (size_t)(splitmix64(&rng) % 90);
         int closed = (int)(splitmix64(&rng) & 1);

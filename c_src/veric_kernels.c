@@ -121,10 +121,11 @@ int64_t ke_count_self_intersections_f64(const double *xy, size_t num_verts, int 
             if (!is_non_adjacent(M, closed, p.id, q.id)) continue;
             double d1 = ccw_f64(p.x1, p.y1, p.x2, p.y2, q.x1, q.y1);
             double d2 = ccw_f64(p.x1, p.y1, p.x2, p.y2, q.x2, q.y2);
-            if (d1 * d2 < 0.0) {
+            /* Compare opposite signs directly to avoid d1*d2 product underflow at tiny scales (e.g. 1e-90). */
+            if ((d1 > 0.0 && d2 < 0.0) || (d1 < 0.0 && d2 > 0.0)) {
                 double d3 = ccw_f64(q.x1, q.y1, q.x2, q.y2, p.x1, p.y1);
                 double d4 = ccw_f64(q.x1, q.y1, q.x2, q.y2, p.x2, p.y2);
-                if (d3 * d4 < 0.0) {
+                if ((d3 > 0.0 && d4 < 0.0) || (d3 < 0.0 && d4 > 0.0)) {
                     count++;
                 }
             }
